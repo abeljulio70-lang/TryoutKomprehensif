@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tryout Ujian Komprehensif Teknik Kimia — DTK FT UGM</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- TOP NAVBAR (Home / Summary / Review) -->
+  <header id="main-navbar" class="navbar no-print">
+    <div class="navbar-inner">
+      <div class="brand" role="button" tabindex="0" id="nav-brand-home" title="Kembali ke Beranda">
+        <div class="brand-emblem">DTK</div>
+        <div class="brand-text">
+          <span class="brand-title">Tryout Ujian Komprehensif</span>
+          <span class="brand-sub">Teknik Kimia · FT UGM (Simulasi CBT)</span>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-open-panduan">
+          <span class="icon">📘</span> Panduan Resmi
+        </button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-open-history">
+          <span class="icon">📊</span> Riwayat (<span id="history-count-badge">0</span>)
+        </button>
+        <button type="button" class="btn btn-icon" id="btn-toggle-theme" title="Ganti Tema Terang/Gelap" aria-label="Ganti tema">
+          ☀️
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- EXAM STICKY HEADER (Visible only during active exam) -->
+  <header id="exam-header" class="exam-header hidden no-print">
+    <div class="exam-header-inner">
+      <div class="exam-head-left">
+        <div class="exam-title-badge" id="exam-mode-label">Paket 1 · Simulasi Resmi</div>
+        <div class="exam-progress-pills">
+          <span class="pill pill-neutral" id="exam-answered-pill">Terjawab: 0/30</span>
+          <span class="pill pill-flag" id="exam-flagged-pill">Flag: 0</span>
+        </div>
+      </div>
+
+      <div class="exam-head-center">
+        <div class="timer-box" id="exam-timer-box" aria-live="polite">
+          <span class="timer-label">Sisa Waktu</span>
+          <span class="timer-value" id="exam-timer-text">03:00:00</span>
+        </div>
+      </div>
+
+      <div class="exam-head-right">
+        <label class="toggle-cbt" title="Sembunyikan label kategori soal selama ujian agar persis simulasi ujian asli">
+          <input type="checkbox" id="chk-hide-category" checked />
+          <span>Mode Ujian Asli</span>
+        </label>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-exam-panduan">Panduan</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-exam-finish-early">Kumpulkan</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-container">
+    <!-- ==================== VIEW 1: HOME / DASHBOARD ==================== -->
+    <section id="view-home" class="view">
+      <!-- Resume Banner -->
+      <div id="resume-banner" class="resume-banner hidden">
+        <div class="resume-info">
+          <strong>Sesi Tryout Belum Selesai Ditemukan</strong>
+          <span id="resume-meta-text">Paket 1 · Terjawab 0/30 · Sisa waktu --:--:--</span>
+        </div>
+        <div class="resume-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-resume-attempt">Lanjutkan Ujian</button>
+          <button type="button" class="btn btn-outline-danger btn-sm" id="btn-discard-attempt">Batalkan Sesi</button>
+        </div>
+      </div>
+
+      <!-- Hero & Exam Rules Strip -->
+      <div class="hero-card">
+        <div class="hero-main">
+          <div class="hero-kicker">Persiapan Ujian Komprehensif S1 Semester 7+ · Bank 150 Soal (5 Paket Unik)</div>
+          <h1>Simulasi CBT Ujian Komprehensif Teknik Kimia</h1>
+          <p class="hero-desc">
+            Latih ketahanan dan akurasi pengerjaan <strong>30 soal pilihan ganda dalam 180 menit</strong> lintas mata kuliah semester 1–7 melalui <strong>5 paket soal berbeda</strong> dengan pengacakan urutan soal serta opsi A–D, navigasi &amp; flag, pengumpulan otomatis saat waktu habis, dan analisis hasil menyeluruh.
+          </p>
+        </div>
+
+        <div class="rules-strip">
+          <div class="rule-item">
+            <span class="rule-num">30 Soal</span>
+            <span class="rule-lbl">Pilihan Ganda A–D (Soal &amp; Opsi Acak)</span>
+          </div>
+          <div class="rule-item">
+            <span class="rule-num">180 Menit</span>
+            <span class="rule-lbl">Target ≤ 5 Menit / Soal · Auto-Submit</span>
+          </div>
+          <div class="rule-item">
+            <span class="rule-num">Tanpa Minus</span>
+            <span class="rule-lbl">Benar +1 · Salah / Kosong 0</span>
+          </div>
+          <div class="rule-item">
+            <span class="rule-num">5 Paket Unik</span>
+            <span class="rule-lbl">Total 150 Soal Terverifikasi</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mode Tryout Grid -->
+      <div class="section-header">
+        <h2>Pilih Paket &amp; Mode Tryout (5 Paket Soal Unik + Mode Acak)</h2>
+        <p>Setiap paket berisi 30 soal yang berbeda satu sama lain, mencakup 15 kategori resmi, dan selalu diacak urutan soal serta pilihan jawaban <strong>a–d</strong>.</p>
+      </div>
+
+      <div class="mode-grid">
+        <article class="mode-card mode-featured">
+          <div class="mode-badge badge-navy">Paket 1 · 30 Soal</div>
+          <h3>Paket 1 — Fundamental &amp; Seimbang</h3>
+          <p>30 soal unik mencakup seluruh 15 kategori resmi: unit operasi, neraca massa-panas, termo, fluida, pengendalian proses, hingga ekonomi.</p>
+          <ul class="mode-meta">
+            <li>⏱️ 180 Menit</li>
+            <li>🔀 Soal &amp; Opsi Acak</li>
+          </ul>
+          <button type="button" class="btn btn-primary btn-block start-mode-btn" data-mode="paket1">
+            Mulai Paket 1
+          </button>
+        </article>
+
+        <article class="mode-card mode-featured">
+          <div class="mode-badge badge-red">Paket 2 · 30 Soal</div>
+          <h3>Paket 2 — Penguatan Zona Merah</h3>
+          <p>30 soal unik berbeda dari Paket 1 dengan porsi ekstra pada ekonomi teknik, matematika komputasi, neraca massa, dan prinsip peralatan.</p>
+          <ul class="mode-meta">
+            <li>⏱️ 180 Menit</li>
+            <li>🔀 Soal &amp; Opsi Acak</li>
+          </ul>
+          <button type="button" class="btn btn-primary btn-block start-mode-btn" data-mode="paket2">
+            Mulai Paket 2
+          </button>
+        </article>
+
+        <article class="mode-card mode-featured">
+          <div class="mode-badge badge-blue">Paket 3 · 30 Soal</div>
+          <h3>Paket 3 — Desain &amp; Operasi Proses</h3>
+          <p>30 soal unik berisi thickener, diameter pipa, distilasi biner, Venturi, kompresor bertingkat, orde-2, BOD/COD, hingga Scope 1–3 GHG.</p>
+          <ul class="mode-meta">
+            <li>⏱️ 180 Menit</li>
+            <li>🔀 Soal &amp; Opsi Acak</li>
+          </ul>
+          <button type="button" class="btn btn-primary btn-block start-mode-btn" data-mode="paket3">
+            Mulai Paket 3
+          </button>
+        </article>
+
+        <article class="mode-card mode-featured">
+          <div class="mode-badge badge-amber">Paket 4 · 30 Soal</div>
+          <h3>Paket 4 — Reaktor, Transfer &amp; Utilitas</h3>
+          <p>30 soal unik berisi CSTR, daya pompa, korosi galvanik, difusi Fick, COP Carnot, diagram Bode, optimasi tangki, hingga ROI &amp; LCA.</p>
+          <ul class="mode-meta">
+            <li>⏱️ 180 Menit</li>
+            <li>🔀 Soal &amp; Opsi Acak</li>
+          </ul>
+          <button type="button" class="btn btn-primary btn-block start-mode-btn" data-mode="paket4">
+            Mulai Paket 4
+          </button>
+        </article>
+
+        <article class="mode-card mode-featured">
+          <div class="mode-badge badge-green">Paket 5 · 30 Soal</div>
+          <h3>Paket 5 — Analisis Lanjut &amp; Aplikasi</h3>
+          <p>30 soal unik berisi packed column, LMTD, kristalisasi, radius kritis insulasi, Thiele modulus, metode Euler, LOPA, hingga Lang factor.</p>
+          <ul class="mode-meta">
+            <li>⏱️ 180 Menit</li>
+            <li>🔀 Soal &amp; Opsi Acak</li>
+          </ul>
+          <button type="button" class="btn btn-primary btn-block start-mode-btn" data-mode="paket5">
+            Mulai Paket 5
+          </button>
+        </article>
+
+        <article class="mode-card">
+          <div class="mode-badge badge-blue">Bank 150 Soal</div>
+          <h3>Mode Acak — Campuran 5 Paket</h3>
+          <p>Mengambil 30 soal secara acak dari seluruh gabungan 150 soal (Paket 1–5) dengan urutan soal dan opsi A–D yang selalu baru.</p>
+          <ul class="mode-meta">
+            <li>⏱️ 180 Menit</li>
+            <li>🎲 30 dari 150 Soal</li>
+          </ul>
+          <button type="button" class="btn btn-secondary btn-block start-mode-btn" data-mode="random30">
+            Mulai Simulasi Acak
+          </button>
+        </article>
+
+        <article class="mode-card">
+          <div class="mode-badge badge-amber">Drill Cepat</div>
+          <h3>Latihan Fokus Kategori Sulit (&lt; 35%)</h3>
+          <p>Latihan 15 soal acak khusus kategori dengan tingkat ketepatan terendah agar kemampuan berhitung cepat dan konsep dasar makin matang.</p>
+          <ul class="mode-meta">
+            <li>⏱️ 90 Menit</li>
+            <li>🎯 15 Soal Prioritas</li>
+          </ul>
+          <button type="button" class="btn btn-secondary btn-block start-mode-btn" data-mode="redzone15">
+            Mulai Drill Zona Merah
+          </button>
+        </article>
+
+        <article class="mode-card hidden" id="card-retry-wrong">
+          <div class="mode-badge badge-green">Evaluasi Mandiri</div>
+          <h3>Ulangi Soal yang Pernah Salah</h3>
+          <p id="retry-wrong-desc">Kerjakan ulang kumpulan soal yang pernah keliru atau belum terjawab pada riwayat tryout Anda.</p>
+          <ul class="mode-meta">
+            <li id="retry-wrong-count-meta">🔁 0 Soal Tersimpan</li>
+            <li>⏱️ 5 Menit / Soal</li>
+          </ul>
+          <button type="button" class="btn btn-outline-primary btn-block start-mode-btn" data-mode="wrong_retry">
+            Latih Ulang Soal Salah
+          </button>
+        </article>
+      </div>
+
+      <!-- Comprehensive Evaluation & Full 4-Tier Strategy Section -->
+      <section class="panel-card">
+        <div class="panel-head">
+          <div>
+            <h2>Evaluasi Tingkat Ketuntasan &amp; Strategi Belajar Menyeluruh</h2>
+            <p class="panel-subtitle">Peta ketuntasan historis pada 16 kategori ujian beserta pembagian prioritas belajar 100% materi (Tier 1–4).</p>
+          </div>
+          <div class="zone-legend">
+            <span class="z-dot z-green">≥ 60% Pertahankan</span>
+            <span class="z-dot z-blue">30–59% Waspada &amp; Kuatkan</span>
+            <span class="z-dot z-red">&lt; 30% Zona Merah</span>
+          </div>
+        </div>
+
+        <div class="eval-grid">
+          <div class="eval-chart-wrap" id="dosen-eval-bars"></div>
+          <div class="eval-tip-box" id="dosen-strategy-box">
+            <h3>Detail Kategori Terpilih</h3>
+            <div id="dosen-tip-detail">
+              <p class="muted">Klik salah satu batang kategori di samping untuk melihat mata kuliah pendukung dan tips cepat menaklukkannya.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="strategy-tiers-wrap">
+          <h3 class="tiers-heading">Peta Strategi Prioritas Belajar Menyeluruh (100% Cakupan Materi)</h3>
+          <div class="tiers-grid" id="study-tiers-grid"></div>
+        </div>
+      </section>
+
+      <!-- Tabel 1: 15 Kategori Resmi -->
+      <section class="panel-card">
+        <div class="panel-head">
+          <div>
+            <h2>Tabel 1. 15 Kategori Soal Ujian Komprehensif &amp; Mata Kuliah Pendukung</h2>
+            <p class="panel-subtitle">Mengacu pada Draft Panduan Pelaksanaan Ujian Komprehensif DTK FT UGM.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width: 52px;">No.</th>
+                <th style="width: 260px;">Kategori</th>
+                <th>Mata Kuliah Pendukung</th>
+              </tr>
+            </thead>
+            <tbody id="categories-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== VIEW 2: ACTIVE EXAM ==================== -->
+    <section id="view-exam" class="view hidden">
+      <div class="exam-layout">
+        <!-- Left/Main Question Area -->
+        <div class="exam-main">
+          <div class="question-card" id="exam-question-card">
+            <div class="q-card-top">
+              <div class="q-meta-left">
+                <span class="q-number-badge" id="q-number-label">Soal 1</span>
+                <span class="q-category-pill hidden" id="q-category-label">Kategori</span>
+                <span class="q-status-tag" id="q-status-label">Belum dijawab</span>
+              </div>
+              <button type="button" class="btn-flag" id="btn-toggle-flag" aria-pressed="false">
+                <span class="flag-icon">⚑</span> <span id="flag-btn-text">Tandai (Flag)</span>
+              </button>
+            </div>
+
+            <div class="q-stem" id="q-stem-container"></div>
+            <div class="q-diagram hidden" id="q-diagram-container"></div>
+
+            <div class="q-options-label">Pilih salah satu jawaban yang paling tepat:</div>
+            <div class="q-options" id="q-options-container" role="radiogroup" aria-label="Pilihan jawaban"></div>
+
+            <div class="q-clear-row">
+              <button type="button" class="btn-link hidden" id="btn-clear-choice">Hapus pilihan saya</button>
+              <span class="shortcut-hint">Pintasan: <code>A–D</code> pilih · <code>F</code> flag · <code>← / →</code> navigasi</span>
+            </div>
+
+            <!-- Collapsible Scratchpad -->
+            <details class="scratchpad-box">
+              <summary>📝 Catatan / Coretan Cepat (tersimpan otomatis untuk soal ini)</summary>
+              <textarea id="q-scratchpad" rows="3" placeholder="Tulis angka antara, rumus, atau pengingat untuk soal ini..."></textarea>
+            </details>
+
+            <div class="q-nav-footer">
+              <button type="button" class="btn btn-secondary" id="btn-prev-q">← Sebelumnya</button>
+              <button type="button" class="btn btn-primary" id="btn-next-q">Selanjutnya →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Sidebar: Quiz Navigation -->
+        <aside class="exam-sidebar" id="exam-sidebar">
+          <div class="nav-panel">
+            <div class="nav-panel-head">
+              <h3>Navigasi Soal</h3>
+              <button type="button" class="btn-close-drawer mobile-only" id="btn-close-nav-drawer">✕</button>
+            </div>
+
+            <div class="nav-filter-tabs" role="tablist">
+              <button type="button" class="nav-filter-btn active" data-filter="all">Semua</button>
+              <button type="button" class="nav-filter-btn" data-filter="unanswered">Belum</button>
+              <button type="button" class="nav-filter-btn" data-filter="flagged">Flag</button>
+            </div>
+
+            <div class="nav-grid" id="exam-nav-grid"></div>
+
+            <div class="nav-legend">
+              <span><i class="lg-box lg-current"></i> Aktif</span>
+              <span><i class="lg-box lg-answered"></i> Terjawab</span>
+              <span><i class="lg-box lg-empty"></i> Kosong</span>
+              <span><i class="lg-box lg-flagged"></i> Ditandai Flag</span>
+            </div>
+
+            <button type="button" class="btn btn-outline-primary btn-block" id="btn-go-summary">
+              Ringkasan &amp; Kumpulkan...
+            </button>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Mobile floating button for Question Grid -->
+      <button type="button" class="mobile-nav-fab mobile-only" id="btn-open-nav-drawer">
+        ▦ Navigasi (<span id="fab-answered-count">0/30</span>)
+      </button>
+    </section>
+
+    <!-- ==================== VIEW 3: PRE-SUBMIT SUMMARY ==================== -->
+    <section id="view-summary" class="view hidden">
+      <div class="panel-card summary-card">
+        <div class="summary-head">
+          <div>
+            <h2>Ringkasan Percobaan</h2>
+            <p class="panel-subtitle" id="summary-mode-subtitle">Periksa kembali status seluruh soal sebelum mengumpulkan.</p>
+          </div>
+          <div class="timer-pill-inline" id="summary-timer-pill">Sisa Waktu: 03:00:00</div>
+        </div>
+
+        <div class="summary-alert" id="summary-unanswered-alert"></div>
+
+        <div class="table-wrap">
+          <table class="data-table summary-table">
+            <thead>
+              <tr>
+                <th style="width: 90px;">Soal</th>
+                <th>Status Jawaban</th>
+                <th style="width: 140px;">Tanda (Flag)</th>
+                <th style="width: 120px;">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="summary-table-body"></tbody>
+          </table>
+        </div>
+
+        <div class="summary-footer-actions">
+          <button type="button" class="btn btn-secondary" id="btn-back-to-exam">← Kembali ke Pengerjaan</button>
+          <button type="button" class="btn btn-primary btn-lg" id="btn-submit-all-final">
+            Kumpulkan Semua &amp; Selesai
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: RESULTS, REVIEW PERCOBAAN & UNLOCK ==================== -->
+    <section id="view-review" class="view hidden">
+      <!-- Auto-submit notice if timer expired -->
+      <div id="review-autosubmit-banner" class="autosubmit-banner hidden">
+        ⏱️ <strong>Waktu 180 menit telah habis.</strong> Sistem otomatis mengumpulkan seluruh jawaban yang sudah Anda isi.
+      </div>
+
+      <!-- Attempt Summary Header -->
+      <div class="panel-card review-summary-card">
+        <div class="review-top-row">
+          <div>
+            <div class="hero-kicker" id="review-mode-kicker">HASIL TRYOUT UJIAN KOMPREHENSIF</div>
+            <h2 id="review-title">Nilai &amp; Review Percobaan</h2>
+          </div>
+          <div class="grade-circle" id="review-grade-circle">
+            <span class="grade-num" id="review-grade-big">0</span>
+            <span class="grade-sub">Nilai / 100</span>
+          </div>
+        </div>
+
+        <div class="cbt-meta-table">
+          <div class="meta-row"><span>Dimulai pada</span><strong id="rev-started">-</strong></div>
+          <div class="meta-row"><span>Status</span><strong id="rev-state">Selesai</strong></div>
+          <div class="meta-row"><span>Selesai pada</span><strong id="rev-completed">-</strong></div>
+          <div class="meta-row"><span>Durasi Pengerjaan</span><strong id="rev-duration">-</strong></div>
+          <div class="meta-row"><span>Skor (Benar / Total)</span><strong id="rev-marks">-</strong></div>
+          <div class="meta-row"><span>Rincian Jawaban</span><strong id="rev-breakdown">-</strong></div>
+        </div>
+
+        <div class="review-action-bar no-print">
+          <button type="button" class="btn btn-primary" id="btn-review-retry-wrong">🔁 Ulangi Soal Salah</button>
+          <button type="button" class="btn btn-secondary" id="btn-print-review">🔒 Buka Kunci untuk Unduh PDF</button>
+          <button type="button" class="btn btn-ghost" id="btn-review-home">← Kembali ke Beranda</button>
+        </div>
+      </div>
+
+      <!-- Unlock Banner (Visible when locked) -->
+      <section id="unlock-gate-card" class="panel-card unlock-card no-print">
+        <div class="unlock-head">
+          <div>
+            <span class="mode-badge badge-amber">🔒 Pembahasan Terkunci</span>
+            <h3>Buka Kunci Pembahasan Lengkap &amp; Kirim PDF Pembahasan</h3>
+            <p class="panel-subtitle">
+              Nilai dan Review Percobaan (Benar/Salah per nomor) sudah tampil di bawah. Untuk membuka kunci jawaban &amp; pembahasan langkah demi langkah seluruh soal, silakan lakukan donasi seikhlasnya, masukkan alamat email, dan unggah bukti transaksi yang valid.
+            </p>
+          </div>
+        </div>
+
+        <div class="unlock-grid">
+          <!-- Payment Accounts -->
+          <div class="payment-accounts-box">
+            <h4>Tujuan Transfer (a.n. ABEL JULIO)</h4>
+            <div class="pay-account-item">
+              <div>
+                <div class="pay-bank">Bank Mandiri</div>
+                <div class="pay-number" id="acc-mandiri-num">1800012505279</div>
+                <div class="pay-holder">a.n. ABEL JULIO</div>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm copy-acc-btn" data-copy="1800012505279">Salin</button>
+            </div>
+            <div class="pay-account-item">
+              <div>
+                <div class="pay-bank">GoPay</div>
+                <div class="pay-number" id="acc-gopay-num">085172333324</div>
+                <div class="pay-holder">a.n. ABEL JULIO</div>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm copy-acc-btn" data-copy="085172333324">Salin</button>
+            </div>
+            <div class="pay-note">
+              Nominal bebas <strong>seikhlasnya</strong> (minimal Rp 1.000). Sistem akan memverifikasi file bukti transfer (JPG/PNG/WEBP/PDF) sebelum membuka kunci dan menyiapkan PDF pembahasan untuk email Anda.
+            </div>
+          </div>
+
+          <!-- Verification Form -->
+          <form id="unlock-payment-form" class="unlock-form" novalidate>
+            <div class="form-row">
+              <label for="inp-unlock-email">Email Penerima PDF Pembahasan <span class="req">*</span></label>
+              <input type="email" id="inp-unlock-email" class="text-input" placeholder="nama@mail.ugm.ac.id" required />
+            </div>
+
+            <div class="form-two-col">
+              <div class="form-row">
+                <label for="inp-unlock-method">Metode Pembayaran <span class="req">*</span></label>
+                <select id="inp-unlock-method" class="select-input full-width">
+                  <option value="Bank Mandiri">Bank Mandiri (1800012505279)</option>
+                  <option value="GoPay">GoPay (085172333324)</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <label for="inp-unlock-amount">Nominal Seikhlasnya (Rp) <span class="req">*</span></label>
+                <input type="number" id="inp-unlock-amount" class="text-input" min="1000" step="500" placeholder="Contoh: 10000" required />
+              </div>
+            </div>
+
+            <div class="quick-amounts">
+              <button type="button" class="amt-chip" data-amt="5000">Rp 5.000</button>
+              <button type="button" class="amt-chip" data-amt="10000">Rp 10.000</button>
+              <button type="button" class="amt-chip" data-amt="20000">Rp 20.000</button>
+              <button type="button" class="amt-chip" data-amt="50000">Rp 50.000</button>
+            </div>
+
+            <div class="form-row">
+              <label for="inp-unlock-receipt">Unggah Bukti Transaksi Valid (JPG/PNG/WEBP/PDF) <span class="req">*</span></label>
+              <input type="file" id="inp-unlock-receipt" class="file-input" accept="image/png,image/jpeg,image/webp,application/pdf" required />
+              <div id="receipt-preview-box" class="receipt-preview hidden"></div>
+            </div>
+
+            <div id="unlock-error-msg" class="form-error hidden" role="alert"></div>
+            <div id="unlock-progress-msg" class="form-progress hidden"></div>
+
+            <button type="submit" class="btn btn-primary btn-block btn-lg" id="btn-submit-unlock">
+              Verifikasi Bukti &amp; Buka Kunci Pembahasan
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Unlocked Confirmation Banner (Visible after unlock) -->
+      <div id="unlocked-success-banner" class="unlocked-banner hidden">
+        <div>
+          <strong>✅ Pembahasan Terbuka!</strong>
+          <span id="unlocked-email-info">Bukti transaksi terverifikasi. Ringkasan pengiriman PDF pembahasan disiapkan untuk email Anda.</span>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm no-print" id="btn-download-pdf-unlocked">
+          📄 Unduh / Simpan PDF Pembahasan
+        </button>
+      </div>
+
+      <!-- Category Analytics vs Benchmark -->
+      <div class="panel-card">
+        <div class="panel-head">
+          <div>
+            <h3>Analisis Performa per Kategori vs Rata-rata Ketuntasan</h3>
+            <p class="panel-subtitle">Bandingkan ketepatan jawaban Anda di setiap kategori dengan tolok ukur rata-rata ujian sebelumnya.</p>
+          </div>
+        </div>
+        <div id="review-category-analytics" class="rev-cat-list"></div>
+        <div id="review-study-recommendations" class="study-reco-box"></div>
+      </div>
+
+      <!-- Review Question Navigator & Filters -->
+      <div class="panel-card no-print">
+        <div class="review-nav-head">
+          <h3>Navigasi &amp; Filter Review Percobaan</h3>
+          <div class="review-filters">
+            <div class="filter-pills" id="review-status-filters">
+              <button type="button" class="r-filter-btn active" data-rfilter="all">Semua</button>
+              <button type="button" class="r-filter-btn" data-rfilter="wrong">Salah</button>
+              <button type="button" class="r-filter-btn" data-rfilter="correct">Benar</button>
+              <button type="button" class="r-filter-btn" data-rfilter="unanswered">Kosong</button>
+              <button type="button" class="r-filter-btn" data-rfilter="flagged">Flag</button>
+            </div>
+            <select id="review-category-select" class="select-input" aria-label="Filter kategori review">
+              <option value="all">Semua Kategori</option>
+            </select>
+          </div>
+        </div>
+        <div class="nav-grid review-nav-grid" id="review-nav-grid"></div>
+      </div>
+
+      <!-- Full Question-by-Question Review / Pembahasan List -->
+      <div id="review-questions-list" class="review-questions-list"></div>
+    </section>
+  </main>
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- Modal Panduan -->
+  <div id="modal-panduan" class="modal hidden no-print" role="dialog" aria-modal="true" aria-labelledby="modal-panduan-title">
+    <div class="modal-backdrop" data-close-modal="modal-panduan"></div>
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h3 id="modal-panduan-title">Panduan Ujian Komprehensif DTK FT UGM</h3>
+        <button type="button" class="btn-close-modal" data-close-modal="modal-panduan" aria-label="Tutup">✕</button>
+      </div>
+      <div class="modal-body" id="modal-panduan-body"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-close-modal="modal-panduan">Mengerti</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal History -->
+  <div id="modal-history" class="modal hidden no-print" role="dialog" aria-modal="true" aria-labelledby="modal-history-title">
+    <div class="modal-backdrop" data-close-modal="modal-history"></div>
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h3 id="modal-history-title">Riwayat Tryout &amp; Review Percobaan</h3>
+        <button type="button" class="btn-close-modal" data-close-modal="modal-history" aria-label="Tutup">✕</button>
+      </div>
+      <div class="modal-body" id="modal-history-body"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-danger btn-sm" id="btn-clear-history">Hapus Semua Riwayat</button>
+        <button type="button" class="btn btn-secondary" data-close-modal="modal-history">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Confirm -->
+  <div id="modal-confirm" class="modal hidden no-print" role="dialog" aria-modal="true" aria-labelledby="modal-confirm-title">
+    <div class="modal-backdrop" data-close-modal="modal-confirm"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modal-confirm-title">Konfirmasi</h3>
+        <button type="button" class="btn-close-modal" data-close-modal="modal-confirm" aria-label="Tutup">✕</button>
+      </div>
+      <div class="modal-body" id="modal-confirm-body"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="modal-confirm">Batal</button>
+        <button type="button" class="btn btn-primary" id="btn-confirm-proceed">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/metadata.js"></script>
+  <script src="data/paket1.js"></script>
+  <script src="data/paket2.js"></script>
+  <script src="data/paket3.js"></script>
+  <script src="data/paket4.js"></script>
+  <script src="data/paket5.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -280,6 +280,7 @@
     const history = loadHistory();
     const wrongSet = new Set();
     history.forEach((attempt) => {
+      if (!attempt.unlocked) return; // Hanya ambil soal salah dari percobaan yang sudah dibuka kuncinya
       attempt.items.forEach((item) => {
         if (!item.isCorrect) wrongSet.add(item.questionId);
       });
@@ -757,20 +758,13 @@
     $('rev-marks').textContent = `${record.correctCount}.00 / ${record.total}.00 (Tanpa Pengurangan Nilai)`;
     $('rev-breakdown').textContent = `${record.correctCount} Benar · ${record.wrongCount} Salah · ${record.unansweredCount} Kosong`;
 
-    const wrongItems = record.items.filter((it) => !it.isCorrect);
-    const retryBtn = $('btn-review-retry-wrong');
-    if (wrongItems.length > 0) {
-      retryBtn.classList.remove('hidden');
-      retryBtn.textContent = `🔁 Ulangi ${wrongItems.length} Soal Salah/Kosong`;
-    } else {
-      retryBtn.classList.add('hidden');
-    }
-
     syncUnlockUI(record);
-    renderReviewAnalytics(record);
-    populateReviewCategoryDropdown(record);
-    resetReviewFilterButtons();
-    renderReviewNavAndCards();
+    if (record.unlocked) {
+      renderReviewAnalytics(record);
+      populateReviewCategoryDropdown(record);
+      resetReviewFilterButtons();
+      renderReviewNavAndCards();
+    }
 
     showView('view-review');
   }
@@ -778,17 +772,37 @@
   function syncUnlockUI(record) {
     const unlocked = Boolean(record.unlocked);
     $('unlock-gate-card').classList.toggle('hidden', unlocked);
+    $('review-locked-placeholder').classList.toggle('hidden', unlocked);
     $('unlocked-success-banner').classList.toggle('hidden', !unlocked);
+
+    // Kunci bagian rincian benar/salah, analisis kategori, navigasi review, & ulangi soal salah
+    $('review-analytics-card').classList.toggle('hidden', !unlocked);
+    $('review-nav-card').classList.toggle('hidden', !unlocked);
+    $('review-questions-list').classList.toggle('hidden', !unlocked);
+
+    const wrongItems = record.items.filter((it) => !it.isCorrect);
+    const retryBtn = $('btn-review-retry-wrong');
+    if (unlocked && wrongItems.length > 0) {
+      retryBtn.classList.remove('hidden');
+      retryBtn.textContent = `🔁 Ulangi ${wrongItems.length} Soal Salah/Kosong`;
+    } else {
+      retryBtn.classList.add('hidden');
+    }
 
     const printBtn = $('btn-print-review');
     if (unlocked) {
       printBtn.textContent = '🖨️ Unduh / Cetak PDF Pembahasan';
       const meta = record.unlockMeta || {};
-      $('unlocked-email-info').textContent = meta.email
-        ? `Bukti transaksi (${meta.method}, ${formatRupiah(meta.amount)}) terverifikasi. Simulasi pengiriman otomatis PDF pembahasan telah disiapkan untuk ${meta.email} — klik tombol di samping untuk mengunduh/menyimpan PDF.`
-        : 'Pembahasan terbuka. Klik tombol di samping untuk mengunduh/menyimpan PDF Pembahasan.';
+      $('unlocked-status-info').textContent = meta.method
+        ? `Bukti transaksi (${meta.method}, ${formatRupiah(meta.amount)}) terverifikasi. Rincian soal benar/salah, analisis kategori, pembahasan lengkap, dan unduh PDF kini terbuka.`
+        : 'Review benar/salah dan pembahasan lengkap terbuka. Klik tombol di samping untuk mengunduh/menyimpan PDF.';
     } else {
       printBtn.textContent = '🔒 Buka Kunci untuk Unduh PDF';
+      // Kosongkan DOM review saat terkunci agar status benar/salah per nomor tidak terbaca
+      $('review-category-analytics').innerHTML = '';
+      $('review-study-recommendations').innerHTML = '';
+      $('review-nav-grid').innerHTML = '';
+      $('review-questions-list').innerHTML = '';
     }
   }
 
@@ -1143,15 +1157,9 @@
       errBox.classList.add('hidden');
       progBox.classList.add('hidden');
 
-      const email = ($('inp-unlock-email').value || '').trim();
       const method = $('inp-unlock-method').value;
       const amount = Number($('inp-unlock-amount').value || 0);
 
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-        errBox.textContent = 'Mohon masukkan alamat email aktif yang valid (contoh: nama@mail.ugm.ac.id).';
-        errBox.classList.remove('hidden');
-        return;
-      }
       if (!Number.isFinite(amount) || amount < 1000) {
         errBox.textContent = 'Mohon masukkan nominal donasi seikhlasnya (minimal Rp 1.000).';
         errBox.classList.remove('hidden');
@@ -1171,12 +1179,11 @@
         return;
       }
 
-      progBox.textContent = `⏳ Bukti ${check.kind} valid (${check.summary}). Membuka kunci pembahasan & menyiapkan PDF untuk ${email}...`;
+      progBox.textContent = `⏳ Bukti ${check.kind} valid (${check.summary}). Membuka kunci review benar/salah & pembahasan lengkap...`;
       await new Promise((r) => setTimeout(r, 700));
 
       currentReview.unlocked = true;
       currentReview.unlockMeta = {
-        email,
         method,
         amount,
         receiptSummary: check.summary,
@@ -1187,7 +1194,14 @@
       submitBtn.disabled = false;
       progBox.classList.add('hidden');
       syncUnlockUI(currentReview);
+      renderReviewAnalytics(currentReview);
+      populateReviewCategoryDropdown(currentReview);
+      resetReviewFilterButtons();
       renderReviewNavAndCards();
+    });
+
+    $('btn-scroll-to-unlock').addEventListener('click', () => {
+      $('unlock-gate-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
   }
 

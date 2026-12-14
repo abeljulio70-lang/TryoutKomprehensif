@@ -1478,6 +1478,30 @@ body {
   font-size: 13px;
 }
 
+.locked-review-placeholder {
+  text-align: center;
+  padding: 34px 24px;
+  border: 1.5px dashed var(--amber-border);
+  background: var(--bg-subtle);
+}
+
+.locked-placeholder-icon {
+  font-size: 34px;
+  margin-bottom: 8px;
+}
+
+.locked-review-placeholder h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.locked-review-placeholder p {
+  max-width: 660px;
+  margin: 0 auto 16px;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+}
+
 .meta-row {
   display: flex;
   justify-content: space-between;

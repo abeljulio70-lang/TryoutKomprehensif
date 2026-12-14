@@ -9,7 +9,7 @@ Aplikasi web simulasi CBT persiapan Ujian Komprehensif Teknik Kimia dengan **5 p
 - **Navigasi & Flag:** Grid nomor soal interaktif dengan filter `Semua / Belum / Flag` dan catatan coretan per soal.
 - **Tanpa Pengurangan Nilai:** Benar `+1`, salah/kosong `0`.
 - **Mode Gelap Default:** Nyaman dipakai belajar malam hari (dapat diubah ke mode terang).
-- **Review Percobaan & Buka Kunci Pembahasan:** Nilai dan rincian Benar/Salah tampil langsung setelah submit; pembahasan lengkap & tombol Unduh PDF terbuka setelah memasukkan email serta mengunggah bukti transaksi donasi seikhlasnya yang valid ke **ABEL JULIO** (Bank Mandiri `1800012505279` atau GoPay `085172333324`).
+- **Review Percobaan & Buka Kunci Pembahasan:** Nilai akhir dan total Benar/Salah tampil langsung setelah submit; rincian nomor soal mana yang benar/salah, analisis kategori, pembahasan lengkap, serta unduh PDF terbuka setelah mengunggah bukti transaksi donasi seikhlasnya yang valid ke **ABEL JULIO** (Bank Mandiri `1800012505279` atau GoPay `085172333324`).
 
 ---
 

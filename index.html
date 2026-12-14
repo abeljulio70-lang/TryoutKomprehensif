@@ -423,10 +423,10 @@
       <section id="unlock-gate-card" class="panel-card unlock-card no-print">
         <div class="unlock-head">
           <div>
-            <span class="mode-badge badge-amber">🔒 Pembahasan Terkunci</span>
-            <h3>Buka Kunci Pembahasan Lengkap &amp; Kirim PDF Pembahasan</h3>
+            <span class="mode-badge badge-amber">🔒 Review Benar/Salah &amp; Pembahasan Terkunci</span>
+            <h3>Buka Kunci Rincian Soal Benar/Salah, Analisis Kategori &amp; Pembahasan</h3>
             <p class="panel-subtitle">
-              Nilai dan Review Percobaan (Benar/Salah per nomor) sudah tampil di bawah. Untuk membuka kunci jawaban &amp; pembahasan langkah demi langkah seluruh soal, silakan lakukan donasi seikhlasnya, masukkan alamat email, dan unggah bukti transaksi yang valid.
+              Nilai akhir Anda sudah tampil di atas. Untuk melihat nomor soal mana saja yang dijawab benar atau salah, analisis per kategori, kunci jawaban, pembahasan lengkap, serta mengunduh PDF pembahasan, silakan lakukan donasi seikhlasnya dan unggah bukti transaksi yang valid.
             </p>
           </div>
         </div>
@@ -452,17 +452,12 @@
               <button type="button" class="btn btn-secondary btn-sm copy-acc-btn" data-copy="085172333324">Salin</button>
             </div>
             <div class="pay-note">
-              Nominal bebas <strong>seikhlasnya</strong> (minimal Rp 1.000). Sistem akan memverifikasi file bukti transfer (JPG/PNG/WEBP/PDF) sebelum membuka kunci dan menyiapkan PDF pembahasan untuk email Anda.
+              Nominal bebas <strong>seikhlasnya</strong> (minimal Rp 1.000). Sistem memverifikasi keaslian file bukti transaksi (JPG/PNG/WEBP/PDF) sebelum membuka kunci rincian benar/salah, pembahasan lengkap, dan tombol unduh PDF.
             </div>
           </div>
 
           <!-- Verification Form -->
           <form id="unlock-payment-form" class="unlock-form" novalidate>
-            <div class="form-row">
-              <label for="inp-unlock-email">Email Penerima PDF Pembahasan <span class="req">*</span></label>
-              <input type="email" id="inp-unlock-email" class="text-input" placeholder="nama@mail.ugm.ac.id" required />
-            </div>
-
             <div class="form-two-col">
               <div class="form-row">
                 <label for="inp-unlock-method">Metode Pembayaran <span class="req">*</span></label>
@@ -500,11 +495,23 @@
         </div>
       </section>
 
+      <!-- Locked Placeholder for Right/Wrong & Explanations -->
+      <div id="review-locked-placeholder" class="panel-card locked-review-placeholder hidden no-print">
+        <div class="locked-placeholder-icon">🔒</div>
+        <h3>Rincian Nomor Soal Benar/Salah &amp; Pembahasan Masih Terkunci</h3>
+        <p>
+          Untuk menjaga integritas bank soal, detail nomor soal mana yang dijawab benar atau salah, analisis performa per kategori, kunci jawaban, dan pembahasan lengkap baru ditampilkan setelah bukti transaksi donasi seikhlasnya diverifikasi pada formulir di atas.
+        </p>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-scroll-to-unlock">
+          ↑ Lakukan Verifikasi &amp; Buka Kunci
+        </button>
+      </div>
+
       <!-- Unlocked Confirmation Banner (Visible after unlock) -->
       <div id="unlocked-success-banner" class="unlocked-banner hidden">
         <div>
-          <strong>✅ Pembahasan Terbuka!</strong>
-          <span id="unlocked-email-info">Bukti transaksi terverifikasi. Ringkasan pengiriman PDF pembahasan disiapkan untuk email Anda.</span>
+          <strong>✅ Review Benar/Salah &amp; Pembahasan Terbuka!</strong>
+          <span id="unlocked-status-info">Bukti transaksi terverifikasi. Rincian soal benar/salah, analisis kategori, dan pembahasan lengkap siap diunduh sebagai PDF.</span>
         </div>
         <button type="button" class="btn btn-primary btn-sm no-print" id="btn-download-pdf-unlocked">
           📄 Unduh / Simpan PDF Pembahasan
@@ -512,7 +519,7 @@
       </div>
 
       <!-- Category Analytics vs Benchmark -->
-      <div class="panel-card">
+      <div id="review-analytics-card" class="panel-card">
         <div class="panel-head">
           <div>
             <h3>Analisis Performa per Kategori vs Rata-rata Ketuntasan</h3>
@@ -524,7 +531,7 @@
       </div>
 
       <!-- Review Question Navigator & Filters -->
-      <div class="panel-card no-print">
+      <div id="review-nav-card" class="panel-card no-print">
         <div class="review-nav-head">
           <h3>Navigasi &amp; Filter Review Percobaan</h3>
           <div class="review-filters">
